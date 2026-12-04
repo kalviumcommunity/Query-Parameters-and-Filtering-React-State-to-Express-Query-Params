@@ -17,10 +17,13 @@
 //     return response.data;
 //   }
 // ─────────────────────────────────────────────────────────────
+
 import apiClient from "./apiClient";
 
-export async function getThreads() {
-  // TODO: accept `filters` and pass it as { params: filters }
-  const response = await apiClient.get("/api/threads");
+export const getThreads = async (filters) => {
+  const response = await apiClient.get("/api/threads", {
+    params: filters,
+  });
+
   return response.data;
-}
+};
